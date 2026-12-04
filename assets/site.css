@@ -948,3 +948,5 @@
 .managed-card.is-managed-target{border-color:#1688c5;background:#f0f8ff;box-shadow:0 0 0 2px #1688c5}
 .managed-card[id]:focus-visible{outline:2px solid #126a9b;outline-offset:4px}
 .managed-dropdown a[aria-current="location"],.menu .dropdown .managed-menu-section a[aria-current="location"]{background:#dceffc;color:#074e7d;font-weight:750;box-shadow:inset 3px 0 0 #1688c5}
+
+.service-scope-note{max-width:76ch;color:#49627d;line-height:1.75;margin-bottom:32px}.service-detail-grid .managed-card{min-height:180px}.pillset a.pill{text-decoration:none}.pillset a.pill:hover,.pillset a.pill:focus-visible{outline:2px solid #1688c5;outline-offset:2px}
