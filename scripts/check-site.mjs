@@ -46,6 +46,15 @@ for(const lang of ['de','en']){
     if(!html.includes('class="mobile-contact"'))fail(file+': mobile contact entry missing');
     if(!html.includes('/products/') && !html.includes('products/'))fail(file+': products navigation missing');
     if(!html.includes('/managed-services/'))fail(file+': managed services navigation missing');
+    for(const cls of ['managed-nav','managed-mobile','nav-section managed-menu-section']){
+      if(!html.includes('class="'+cls+'"'))fail(file+': missing managed disclosure '+cls);
+    }
+    const managedIds=["managed-sovereign-cloud","security-resilience","observability-sre","applications-integration","ai-infrastructure"];
+    for(const id of managedIds){
+      if(!html.includes('/managed-services/#'+id+'"'))fail(file+': missing managed service fragment '+id);
+      if(page==='managed-services' && !html.includes('id="'+id+'"'))fail(file+': missing managed service anchor '+id);
+    }
+    if(page.startsWith('managed-services')&&!html.includes('class="managed-nav" data-active-section="true"'))fail(file+': managed section not active');
     if(page==='managed-services' && ((html.match(/class="managed-card"/g)||[]).length!==6 || !html.includes('aria-current="page"')))fail(file+': managed services content or active navigation missing');
     if(page==='managed-services' && !html.includes('/managed-services/managed-kubernetes/'))fail(file+': Kubernetes detail link missing');
     if(page==='managed-services/managed-kubernetes' && ((html.match(/class="managed-card"/g)||[]).length!==13 || !html.includes('class="kube-table"') || !html.includes('Roadmap')))fail(file+': Kubernetes modules, packages or roadmap disclaimer missing');
