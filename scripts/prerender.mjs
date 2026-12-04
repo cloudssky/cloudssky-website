@@ -6,7 +6,7 @@ const meta = {
   de:{
     'managed-services/managed-kubernetes':['Managed Kubernetes Services | Clouds Sky','Kubernetes Engineering, Lifecycle, Support und individuell vereinbarter Enterprise-Betrieb.'],
     'managed-services':['Enterprise Managed Services | Clouds Sky','Individuell vereinbarte Managed Services für Kubernetes, souveräne Cloud, Security und IT-Betrieb.'],
-    home:['Clouds Sky | Software & Systems Engineering','Softwarearchitektur, Systems Integration und souveräne Cloud-Architekturen für geschäftskritische Systeme.'],
+    home:["Clouds Sky | Engineering & Managed Services","Unabhängiges Software- und Systems Engineering, Cloud- und Plattform-Engineering sowie individuell vereinbarte Managed Kubernetes Services."],
     products:['Products & Platforms | Clouds Sky','OpenKubes Open-Source-Kubernetes-Framework und Kubernautic Agentic AI Operations. Engineering-Beiträge von Clouds Sky.'],
     enterprise:['Enterprise Engineering | Clouds Sky','Software Engineering, Event-Driven Integration, Cloud Engineering und Data & AI. Von vSphere und OpenStack bis AWS und GCP.'],
     company:['Company & Engineering DNA | Clouds Sky','Clouds Sky GmbH: unabhängig im Engineering seit 2010. Unsere Menschen, Architekturprinzipien und langfristige Verantwortung.'],
@@ -23,7 +23,7 @@ const meta = {
   en:{
     'managed-services/managed-kubernetes':['Managed Kubernetes Services | Clouds Sky','Enterprise Kubernetes engineering, lifecycle management, support and individually scoped operations.'],
     'managed-services':['Enterprise Managed Services | Clouds Sky','Individually scoped managed services for Kubernetes, sovereign cloud, security and IT operations.'],
-    home:['Clouds Sky | Software & Systems Engineering','Independent architecture, software engineering, systems integration and cloud expertise for business-critical systems.'],
+    home:["Clouds Sky | Engineering & Managed Services","Independent software and systems engineering, cloud and platform engineering, and individually scoped managed Kubernetes services."],
     products:['Products & Platforms | Clouds Sky','Explore OpenKubes, the open-source Kubernetes framework, and Kubernautic agentic Kubernetes operations, supported by engineering expertise.'],
     enterprise:['Enterprise Engineering | Clouds Sky','Software engineering, event-driven integration, cloud engineering, and data and AI from OpenStack to public cloud.'],
     company:['Company & Engineering DNA | Clouds Sky','Meet the people and engineering principles behind Clouds Sky, an independent software and systems engineering company.'],
@@ -74,7 +74,18 @@ for (const lang of ['de','en']) {
     let documentHtml=html.replace(marker, output + marker);
     documentHtml=documentHtml.replace(/<title>[^<]*<\/title>/,'<title>'+escapeHtml(title)+'</title>');
     documentHtml=documentHtml.replace(/<meta name="description" content="[^"]*">/,'<meta name="description" content="'+escapeHtml(description)+'">');
-    documentHtml=documentHtml.replace('</head>','<meta property="og:type" content="website"><meta property="og:title" content="'+escapeHtml(title)+'"><meta property="og:description" content="'+escapeHtml(description)+'"><meta property="og:url" content="'+canonical+'"><meta name="twitter:card" content="summary"></head>');
+    // Normalize social tags rather than appending duplicates to existing homepage metadata.
+    const social=[['property','og:type','website'],['property','og:site_name','Clouds Sky'],['property','og:locale',lang==='de'?'de_DE':'en_US'],['property','og:title',title],['property','og:description',description],['property','og:url',canonical],['property','og:image','https://cloudssky.com/og-image.png'],['property','og:image:alt','Clouds Sky — WE DO.'],['name','twitter:card','summary_large_image'],['name','twitter:title',title],['name','twitter:description',description],['name','twitter:image','https://cloudssky.com/og-image.png']];
+    for(const [attr,key,value] of social){
+      const tag='<meta '+attr+'="'+key+'" content="'+escapeHtml(value)+'">';
+      const existing=new RegExp('<meta '+attr+'="'+key+'"[^>]*>','g');
+      documentHtml=documentHtml.replace(existing,'').replace('</head>',tag+'</head>');
+    }
+    const route=page==='home'?'':page+'/';
+    documentHtml=documentHtml.replace(/<link rel="alternate" hreflang="(?:de|en)"[^>]*>/g,'');
+    for(const locale of ['de','en']){
+      documentHtml=documentHtml.replace('</head>','<link rel="alternate" hreflang="'+locale+'" href="https://cloudssky.com/'+locale+'/'+route+'"></head>');
+    }
     fs.writeFileSync(file, documentHtml);
     written++;
   }
