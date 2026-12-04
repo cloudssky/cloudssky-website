@@ -4,6 +4,11 @@ import vm from 'node:vm';
 
 const meta = {
   de:{
+    'managed-services/managed-sovereign-cloud':["Managed Sovereign Cloud | Clouds Sky","Private und hybride Cloud-Architekturen und vereinbarte Betriebsleistungen mit klarer Kontrolle über Infrastruktur, Daten und Verantwortlichkeiten."],
+    'managed-services/security-resilience':["Security & Resilience | Clouds Sky","Technisches Security- und Recovery-Engineering für Enterprise-Plattformen auf Basis vereinbarter Schutzziele."],
+    'managed-services/observability-sre':["Observability & SRE | Clouds Sky","Observability Engineering und individuell vereinbarte Reliability Services für verteilte Plattformen und Anwendungen."],
+    'managed-services/applications-integration':["Applications & Integration | Clouds Sky","Engineering und vereinbarter Betrieb ausgewählter Enterprise-Anwendungen, Messaging- und Integrationsplattformen."],
+    'managed-services/ai-infrastructure':["AI Infrastructure | Clouds Sky","Engineering und Evaluation für private KI, GPU-Plattformen und MLOps nach Enterprise-Anforderungen."],
     'managed-services/managed-kubernetes':['Managed Kubernetes Services | Clouds Sky','Kubernetes Engineering, Lifecycle, Support und individuell vereinbarter Enterprise-Betrieb.'],
     'managed-services':['Enterprise Managed Services | Clouds Sky','Individuell vereinbarte Managed Services für Kubernetes, souveräne Cloud, Security und IT-Betrieb.'],
     home:["Clouds Sky | Engineering & Managed Services","Unabhängiges Software- und Systems Engineering, Cloud- und Plattform-Engineering sowie individuell vereinbarte Managed Kubernetes Services."],
@@ -21,6 +26,11 @@ const meta = {
     privacy:['Datenschutz | Clouds Sky','Informationen zum Datenschutz auf der Website der Clouds Sky GmbH.']
   },
   en:{
+    'managed-services/managed-sovereign-cloud':["Managed Sovereign Cloud | Clouds Sky","Private and hybrid cloud engineering and agreed operations, with explicit control over infrastructure, data and responsibilities."],
+    'managed-services/security-resilience':["Security & Resilience | Clouds Sky","Technical security and recovery engineering for enterprise platforms, aligned with agreed protection objectives."],
+    'managed-services/observability-sre':["Observability & SRE | Clouds Sky","Observability engineering and individually agreed reliability services for distributed platforms and applications."],
+    'managed-services/applications-integration':["Applications & Integration | Clouds Sky","Engineering and agreed operations for selected enterprise applications, messaging and integration platforms."],
+    'managed-services/ai-infrastructure':["AI Infrastructure | Clouds Sky","Engineering and evaluation for private AI, GPU-enabled platforms and MLOps, tailored to enterprise requirements."],
     'managed-services/managed-kubernetes':['Managed Kubernetes Services | Clouds Sky','Enterprise Kubernetes engineering, lifecycle management, support and individually scoped operations.'],
     'managed-services':['Enterprise Managed Services | Clouds Sky','Individually scoped managed services for Kubernetes, sovereign cloud, security and IT operations.'],
     home:["Clouds Sky | Engineering & Managed Services","Independent software and systems engineering, cloud and platform engineering, and individually scoped managed Kubernetes services."],
@@ -41,7 +51,7 @@ const meta = {
 const escapeHtml = value => value.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;');
 
 const source = fs.readFileSync('assets/site.js', 'utf8');
-const pages = ['home','enterprise','managed-services','managed-services/managed-kubernetes','products','company','work','method','insights','architecture-decisions','event-driven-architecture','contact','imprint','privacy'];
+const pages = ['home','enterprise','managed-services','managed-services/managed-kubernetes','managed-services/managed-sovereign-cloud','managed-services/security-resilience','managed-services/observability-sre','managed-services/applications-integration','managed-services/ai-infrastructure','products','company','work','method','insights','architecture-decisions','event-driven-architecture','contact','imprint','privacy'];
 let written = 0;
 for (const lang of ['de','en']) {
   for (const page of pages) {

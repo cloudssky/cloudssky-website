@@ -15,7 +15,7 @@ for(const lang of ['de','en']){
  const location={origin:'https://cloudssky.com',pathname,hash:'',href:'https://cloudssky.com'+pathname};
  const handlers={},windowHandlers={};
  const cards=ids.map(id=>({id,selected:false,scrolls:0,focused:false,classList:{toggle(name,value){cards.find(c=>c.id===id).selected=value}},scrollIntoView(){this.scrolls++},focus(){this.focused=true}}));
- const links=Array.from({length:3},()=>['',...ids.slice(1).map(id=>'#'+id)].map(hash=>({href:location.origin+pathname+hash,current:null,setAttribute(name,value){this.current=value},removeAttribute(){this.current=null}}))).flat();
+ const links=Array.from({length:3},()=>['',...ids.slice(1).map(id=>id+'/')].map(suffix=>({href:location.origin+pathname+suffix,current:null,setAttribute(name,value){this.current=value},removeAttribute(){this.current=null}}))).flat();
  const menus=[{open:true}];
  const document={querySelectorAll(sel){return sel.includes('[open]')?menus:links},getElementById(id){return cards.find(c=>c.id===id)},addEventListener(name,fn){handlers[name]=fn}};
  const window={location,history:{pushState(a,b,target){const u=new URL(target,location.href);location.hash=u.hash;location.href=u.href}},matchMedia(){return {matches:true}},addEventListener(name,fn){windowHandlers[name]=fn},scrollTo(){this.scrolledTop=true}};
@@ -23,20 +23,13 @@ for(const lang of ['de','en']){
  function click(link){menus[0].open=true;handlers.click({target:{closest(){return link}},button:0,preventDefault(){}})}
  assert.equal(links.filter(l=>l.current==='page').length,3);
  for(const id of ids.slice(1)){
-  const link=links.find(l=>l.href.endsWith('#'+id));click(link);
-  assert.equal(location.hash,'#'+id);
+  location.hash='#'+id;windowHandlers.hashchange();
   assert.deepEqual(cards.filter(c=>c.selected).map(c=>c.id),[id]);
   assert.equal(links.filter(l=>l.current==='location').length,3);
-  assert.ok(links.filter(l=>l.current==='location').every(l=>l.href.endsWith('#'+id)));
+  assert.ok(links.filter(l=>l.current==='location').every(l=>l.href.endsWith('/'+id+'/')));
   assert.equal(links.filter(l=>l.current==='page').length,0);
   assert.ok(cards.find(c=>c.id===id).scrolls>0);
-  assert.ok(cards.find(c=>c.id===id).focused);
-  assert.equal(menus[0].open,false);
-  const previous=cards.find(c=>c.id===id).scrolls;click(link);
-  assert.ok(cards.find(c=>c.id===id).scrolls>previous,'repeat click must scroll again');
  }
- location.hash='#security-resilience';windowHandlers.hashchange();
- assert.deepEqual(cards.filter(c=>c.selected).map(c=>c.id),['security-resilience']);
  click(links[0]);assert.equal(location.hash,'');assert.equal(cards.filter(c=>c.selected).length,0);assert.ok(window.scrolledTop);
 }
 console.log('Managed navigation behavior passed for DE and EN (DOM harness).');

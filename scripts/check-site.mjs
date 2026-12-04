@@ -19,7 +19,7 @@ const ocean=fs.readFileSync('assets/hero-ocean.svg','utf8');
 if(!ocean.includes('<svg')||!ocean.includes('id="sea"'))fail('Hero ocean SVG invalid');
 if(!css.includes('csg-ocean-swell')||!css.includes('hero-ocean.svg'))fail('Hero ocean visual missing');
 const sitemap=fs.readFileSync('sitemap.xml','utf8');
-const pages=['home','enterprise','managed-services','managed-services/managed-kubernetes','products','company','work','method','insights','architecture-decisions','event-driven-architecture','contact','imprint','privacy'];
+const pages=['home','enterprise','managed-services','managed-services/managed-kubernetes','managed-services/managed-sovereign-cloud','managed-services/security-resilience','managed-services/observability-sre','managed-services/applications-integration','managed-services/ai-infrastructure','products','company','work','method','insights','architecture-decisions','event-driven-architecture','contact','imprint','privacy'];
 let passed=0;
 const errors=[];
 function fail(s){errors.push(s)}
@@ -51,13 +51,18 @@ for(const lang of ['de','en']){
     }
     const managedIds=["managed-sovereign-cloud","security-resilience","observability-sre","applications-integration","ai-infrastructure"];
     for(const id of managedIds){
-      if(!html.includes('/managed-services/#'+id+'"'))fail(file+': missing managed service fragment '+id);
+      if(!html.includes('/managed-services/'+id+'/"'))fail(file+': missing managed service detail link '+id);
       if(page==='managed-services' && !html.includes('id="'+id+'" tabindex="-1"'))fail(file+': missing focusable managed service anchor '+id);
     }
     if(page.startsWith('managed-services')&&!html.includes('class="managed-nav" data-active-section="true"'))fail(file+': managed section not active');
     if(page==='managed-services' && ((html.match(/class="managed-card"/g)||[]).length!==6 || !html.includes('aria-current="page"')))fail(file+': managed services content or active navigation missing');
     if(page==='managed-services' && !html.includes('/managed-services/managed-kubernetes/'))fail(file+': Kubernetes detail link missing');
     if(page==='managed-services/managed-kubernetes' && ((html.match(/class="managed-card"/g)||[]).length!==13 || !html.includes('class="kube-table"') || !html.includes('Roadmap')))fail(file+': Kubernetes modules, packages or roadmap disclaimer missing');
+    if(["managed-services/managed-sovereign-cloud","managed-services/security-resilience","managed-services/observability-sre","managed-services/applications-integration","managed-services/ai-infrastructure"].includes(page)){
+      if((html.match(/class="managed-card"/g)||[]).length!==6||!html.includes('class="service-scope-note"'))fail(file+': service detail content missing');
+      const currentLinks=[...html.matchAll(/<a href="([^"]+)" aria-current="page">/g)].filter(m=>m[1].endsWith('/'+page+'/'));
+      if(currentLinks.length!==3)fail(file+': expected three exact active service menu links');
+    }
     if(page==='products' && (!html.includes('https://openkubes.org/') || !html.includes('https://kubernautic.com/')))fail(file+': product destination links missing');
     if(page==='home'){
       if((html.match(/class="managed-card home-managed-card"/g)||[]).length!==6)fail(file+': homepage managed services cards missing');
