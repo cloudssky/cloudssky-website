@@ -52,7 +52,7 @@ for(const lang of ['de','en']){
     const managedIds=["managed-sovereign-cloud","security-resilience","observability-sre","applications-integration","ai-infrastructure"];
     for(const id of managedIds){
       if(!html.includes('/managed-services/#'+id+'"'))fail(file+': missing managed service fragment '+id);
-      if(page==='managed-services' && !html.includes('id="'+id+'"'))fail(file+': missing managed service anchor '+id);
+      if(page==='managed-services' && !html.includes('id="'+id+'" tabindex="-1"'))fail(file+': missing focusable managed service anchor '+id);
     }
     if(page.startsWith('managed-services')&&!html.includes('class="managed-nav" data-active-section="true"'))fail(file+': managed section not active');
     if(page==='managed-services' && ((html.match(/class="managed-card"/g)||[]).length!==6 || !html.includes('aria-current="page"')))fail(file+': managed services content or active navigation missing');

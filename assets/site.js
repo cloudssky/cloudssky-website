@@ -52,7 +52,7 @@ if(page==='managed-services'){
  ['AI Infrastructure','Engineering for private AI, GPU infrastructure and MLOps.','Evaluation and individual projects']
  ];
  html=intro('Enterprise Managed Services',de?'Wir entwickeln nicht nur. Wir betreiben, worauf es ankommt.':"We don’t just build. We operate what matters.",de?'Engineering und individuell vereinbarte Managed Services für komplexe IT-Umgebungen – unabhängig, präzise und mit langfristiger Verantwortung.':'Engineering and individually agreed managed services for complex IT environments — independent, precise and focused on long-term responsibility.')+
- '<section class="section"><div class="wrap">'+sectionTitle('Service Portfolio',de?'Ihre Infrastruktur. Unsere Expertise.':'Your infrastructure. Our expertise.',de?'Wir definieren mit Ihnen den passenden Leistungsumfang und die Schnittstellen zu Ihren Teams und Infrastrukturpartnern.':'We define the right scope with you, including responsibilities across your teams and infrastructure partners.')+'<div class="managed-grid">'+services.map((s,i)=>'<article class="managed-card" id="'+managedServiceIds[i]+'"><span class="eyebrow">0'+(i+1)+'</span><h3>'+s[0]+'</h3><p>'+s[1]+'</p><small>'+s[2]+'</small>'+(i===0?a('managed-services/managed-kubernetes',de?'Managed Kubernetes entdecken':'Explore Managed Kubernetes'):'')+'</article>').join('')+'</div></div></section>'+
+ '<section class="section"><div class="wrap">'+sectionTitle('Service Portfolio',de?'Ihre Infrastruktur. Unsere Expertise.':'Your infrastructure. Our expertise.',de?'Wir definieren mit Ihnen den passenden Leistungsumfang und die Schnittstellen zu Ihren Teams und Infrastrukturpartnern.':'We define the right scope with you, including responsibilities across your teams and infrastructure partners.')+'<div class="managed-grid">'+services.map((s,i)=>'<article class="managed-card" id="'+managedServiceIds[i]+'" tabindex="-1"><span class="eyebrow">0'+(i+1)+'</span><h3>'+s[0]+'</h3><p>'+s[1]+'</p><small>'+s[2]+'</small>'+(i===0?a('managed-services/managed-kubernetes',de?'Managed Kubernetes entdecken':'Explore Managed Kubernetes'):'')+'</article>').join('')+'</div></div></section>'+
  '<section class="section alt"><div class="wrap">'+sectionTitle('Service Lifecycle',de?'Von der Architektur zum Betrieb.':'From architecture to operations.')+listing(de?[
  ['Discover & Assess','Bestandsaufnahme, Risiken und Betriebsreife.'],['Design & Build','Architektur, Implementierung und Migration.'],['Operate & Protect','Vereinbarte Betriebsaufgaben, Support und Schutzmaßnahmen.'],['Optimize & Evolve','Kontinuierliche Verbesserung und Modernisierung.']
  ]:[
@@ -129,7 +129,43 @@ if(cloudStage){
     });
   });
 }
-const pause=document.querySelector('[data-rail-pause]');if(pause)pause.addEventListener('click',()=>{const rail=document.querySelector('.client-rail');const paused=rail.classList.toggle('paused');pause.setAttribute('aria-pressed',String(paused));pause.textContent=paused?'▶':'Ⅱ';pause.setAttribute('aria-label',paused?(de?'Kundenlaufband fortsetzen':'Resume client strip'):(de?'Kundenlaufband pausieren':'Pause client strip'))});const openNavSelector='.menu[open],.language-menu[open],.products-nav[open],.managed-nav[open],.managed-mobile[open]';
+const pause=document.querySelector('[data-rail-pause]');if(pause)pause.addEventListener('click',()=>{const rail=document.querySelector('.client-rail');const paused=rail.classList.toggle('paused');pause.setAttribute('aria-pressed',String(paused));pause.textContent=paused?'▶':'Ⅱ';pause.setAttribute('aria-label',paused?(de?'Kundenlaufband fortsetzen':'Resume client strip'):(de?'Kundenlaufband pausieren':'Pause client strip'))});// Keep the fragment, selected service card and all three navigation disclosures in sync.
+if(page==='managed-services' && typeof window!=='undefined'){
+ const links=[...document.querySelectorAll('.managed-dropdown a,.managed-menu-section a')];
+ const cards=managedServiceIds.map(id=>document.getElementById(id)).filter(Boolean);
+ const selectedCard=()=>cards.find(card=>'#'+card.id===window.location.hash);
+ function syncManagedSelection({scroll=false,focus=false}={}){
+   const card=selectedCard();
+   cards.forEach(item=>item.classList.toggle('is-managed-target',item===card));
+   links.forEach(link=>{
+     const destination=new URL(link.href,window.location.href);
+     const current=destination.pathname===window.location.pathname &&
+       (card?destination.hash==='#'+card.id:!window.location.hash&&!destination.hash);
+     if(current)link.setAttribute('aria-current',card?'location':'page');
+     else link.removeAttribute('aria-current');
+   });
+   if(card&&scroll){
+     // Cards in a desktop grid share a row; center the selected card and mark it visually.
+     card.scrollIntoView({block:'center',inline:'nearest',behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+     if(focus)card.focus({preventScroll:true});
+   }
+ }
+ syncManagedSelection({scroll:!!selectedCard()});
+ window.addEventListener('hashchange',()=>syncManagedSelection({scroll:true}));
+ document.addEventListener('click',event=>{
+   const link=event.target.closest('.managed-dropdown a,.managed-menu-section a');
+   if(!link||event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+   const destination=new URL(link.href,window.location.href);
+   if(destination.pathname!==window.location.pathname||destination.origin!==window.location.origin)return;
+   if(destination.hash&&!cards.some(card=>'#'+card.id===destination.hash))return;
+   event.preventDefault();
+   if(window.location.hash!==destination.hash)window.history.pushState(null,'',destination.pathname+destination.search+destination.hash);
+   syncManagedSelection({scroll:!!destination.hash,focus:!!destination.hash});
+   if(!destination.hash)window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+   document.querySelectorAll('.managed-nav[open],.managed-mobile[open],.managed-menu-section[open],.menu[open]').forEach(menu=>menu.open=false);
+ });
+}
+const openNavSelector='.menu[open],.language-menu[open],.products-nav[open],.managed-nav[open],.managed-mobile[open]';
 document.addEventListener('click',e=>{document.querySelectorAll(openNavSelector).forEach(d=>{if(!d.contains(e.target))d.open=false;else if(e.target.closest('.managed-dropdown a,.managed-menu-section a'))d.open=false})});
 document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;const open=[...document.querySelectorAll(openNavSelector)];const focused=open.find(d=>d.contains(document.activeElement));open.forEach(d=>d.open=false);if(focused){focused.querySelector('summary')?.focus();e.preventDefault()}});
 

@@ -16,6 +16,8 @@ jobs:
           node-version: '22'
       - name: Verify client script syntax
         run: node --check assets/site.js
+      - name: Verify managed service navigation behavior
+        run: node scripts/check-managed-navigation.mjs
       - name: Pre-render all localized routes
         run: node scripts/prerender.mjs
       - name: Verify site output and links
