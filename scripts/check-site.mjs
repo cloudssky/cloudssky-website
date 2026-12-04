@@ -18,6 +18,7 @@ if(!fs.existsSync('assets/hero-ocean.svg'))fail('Hero ocean SVG missing');
 const ocean=fs.readFileSync('assets/hero-ocean.svg','utf8');
 if(!ocean.includes('<svg')||!ocean.includes('id="sea"'))fail('Hero ocean SVG invalid');
 if(!css.includes('csg-ocean-swell')||!css.includes('hero-ocean.svg'))fail('Hero ocean visual missing');
+const sitemap=fs.readFileSync('sitemap.xml','utf8');
 const pages=['home','enterprise','managed-services','managed-services/managed-kubernetes','products','company','work','method','insights','architecture-decisions','event-driven-architecture','contact','imprint','privacy'];
 let passed=0;
 const errors=[];
@@ -29,7 +30,16 @@ for(const lang of ['de','en']){
     const html=fs.readFileSync(file,'utf8');
     if(!html.includes('<main id="main">'))fail(file+': content not prerendered');
     if(!html.includes('<title>'))fail(file+': title missing');
-    if(!html.includes('hreflang='))fail(file+': language alternate missing');
+    const route=page==='home'?'':page+'/';
+    const canonical='https://cloudssky.com/'+lang+'/'+route;
+    if(!html.includes('<link rel="canonical" href="'+canonical+'">'))fail(file+': canonical mismatch');
+    for(const locale of ['de','en']){
+      if(!html.includes('<link rel="alternate" hreflang="'+locale+'" href="https://cloudssky.com/'+locale+'/'+route+'">'))fail(file+': language alternate missing '+locale);
+    }
+    if(!sitemap.includes('<loc>'+canonical+'</loc>'))fail(file+': sitemap URL missing');
+    for(const tag of ['property="og:title"','property="og:description"','property="og:url"','property="og:image"','name="twitter:card"']){
+      if(html.split('<meta '+tag+' ').length!==2)fail(file+': social metadata missing or duplicate '+tag);
+    }
     if(!html.includes('class="logo"'))fail(file+': primary logo missing');
     if(!html.includes('class="language-menu"'))fail(file+': language dropdown missing');
     if(!html.includes('class="nav-section"'))fail(file+': expandable sections missing');
@@ -40,6 +50,11 @@ for(const lang of ['de','en']){
     if(page==='managed-services' && !html.includes('/managed-services/managed-kubernetes/'))fail(file+': Kubernetes detail link missing');
     if(page==='managed-services/managed-kubernetes' && ((html.match(/class="managed-card"/g)||[]).length!==13 || !html.includes('class="kube-table"') || !html.includes('Roadmap')))fail(file+': Kubernetes modules, packages or roadmap disclaimer missing');
     if(page==='products' && (!html.includes('https://openkubes.org/') || !html.includes('https://kubernautic.com/')))fail(file+': product destination links missing');
+    if(page==='home'){
+      if((html.match(/class="managed-card home-managed-card"/g)||[]).length!==6)fail(file+': homepage managed services cards missing');
+      if(!html.includes('id="home-managed-heading"') || !html.includes('/managed-services/managed-kubernetes/'))fail(file+': homepage service section/link missing');
+      if(html.indexOf('home-expertise')>html.indexOf('home-managed-services'))fail(file+': managed services must follow engineering disciplines');
+    }
     if(page==='home' && !html.includes('class="product-grid"'))fail(file+': homepage product cards missing');
     for(const link of ['architecture-decisions/','event-driven-architecture/']){
       if(!html.includes(link))fail(file+': submenu link missing '+link);

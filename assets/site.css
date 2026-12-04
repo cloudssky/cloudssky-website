@@ -935,3 +935,6 @@
 
 /* Managed Kubernetes detail: scoped styles and keyboard-scrollable comparison. */
 .kube-hero-actions{margin:18px 0 42px}.kube-packages{margin-bottom:28px}.kube-packages .text-link{margin-top:auto}.kube-table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:#fff;margin:24px 0}.kube-table-wrap:focus-visible{outline:3px solid #157cac;outline-offset:3px}.kube-table{border-collapse:collapse;width:100%;min-width:650px;text-align:left;font-size:.9rem}.kube-table caption{text-align:left;padding:16px;font-weight:700}.kube-table th,.kube-table td{padding:14px 16px;border-top:1px solid var(--line);vertical-align:top}.kube-table thead th{background:#edf5fb;color:#102338}.kube-table tbody th{width:34%;font-weight:650}.kube-table td{color:#49627d}
+
+/* Home managed services — separate from the existing hero and expertise sections. */
+.home-managed-services{background:#edf5fb;border-top:1px solid #d7e3ed;border-bottom:1px solid #d7e3ed}.home-managed-intro{max-width:820px;margin-bottom:32px}.home-managed-intro h2{max-width:22ch}.home-managed-intro p{max-width:68ch;color:#49627d;font-size:1.08rem;line-height:1.7}.home-managed-card .text-link{margin-top:auto}.home-managed-actions{display:flex;flex-wrap:wrap;align-items:center;gap:18px;margin-top:30px}.home-managed-actions .text-link{padding:10px 0}
