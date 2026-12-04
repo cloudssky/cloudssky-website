@@ -1,6 +1,10 @@
 import fs from 'node:fs';
 import vm from 'node:vm';
 import assert from 'node:assert/strict';
+// history.pushState does not update CSS :target; selection must have one visual owner.
+const css=fs.readFileSync('assets/site.css','utf8');
+assert.ok(!/\.managed-card[^{}]*:target/.test(css),'stale CSS :target can highlight a second service card');
+assert.ok(css.includes('.managed-card.is-managed-target{'),'selected card styling missing');
 const source=fs.readFileSync('assets/site.js','utf8');
 const start=source.indexOf('// Keep the fragment, selected service card');
 const end=source.indexOf('const openNavSelector=',start);
@@ -23,6 +27,8 @@ for(const lang of ['de','en']){
   assert.equal(location.hash,'#'+id);
   assert.deepEqual(cards.filter(c=>c.selected).map(c=>c.id),[id]);
   assert.equal(links.filter(l=>l.current==='location').length,3);
+  assert.ok(links.filter(l=>l.current==='location').every(l=>l.href.endsWith('#'+id)));
+  assert.equal(links.filter(l=>l.current==='page').length,0);
   assert.ok(cards.find(c=>c.id===id).scrolls>0);
   assert.ok(cards.find(c=>c.id===id).focused);
   assert.equal(menus[0].open,false);

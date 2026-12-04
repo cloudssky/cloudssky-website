@@ -945,6 +945,6 @@
 @media(max-width:1100px){.navigation>.managed-nav{display:none}}
 
 /* Fragment navigation: visible persistent selection, even for cards sharing a row. */
-.managed-card[id]:target,.managed-card.is-managed-target{border-color:#1688c5;background:#f0f8ff;box-shadow:0 0 0 2px #1688c5}
+.managed-card.is-managed-target{border-color:#1688c5;background:#f0f8ff;box-shadow:0 0 0 2px #1688c5}
 .managed-card[id]:focus-visible{outline:2px solid #126a9b;outline-offset:4px}
 .managed-dropdown a[aria-current="location"],.menu .dropdown .managed-menu-section a[aria-current="location"]{background:#dceffc;color:#074e7d;font-weight:750;box-shadow:inset 3px 0 0 #1688c5}
