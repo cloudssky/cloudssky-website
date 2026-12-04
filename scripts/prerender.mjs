@@ -4,6 +4,7 @@ import vm from 'node:vm';
 
 const meta = {
   de:{
+    'managed-services/managed-kubernetes':['Managed Kubernetes Services | Clouds Sky','Kubernetes Engineering, Lifecycle, Support und individuell vereinbarter Enterprise-Betrieb.'],
     'managed-services':['Enterprise Managed Services | Clouds Sky','Individuell vereinbarte Managed Services für Kubernetes, souveräne Cloud, Security und IT-Betrieb.'],
     home:['Clouds Sky | Software & Systems Engineering','Softwarearchitektur, Systems Integration und souveräne Cloud-Architekturen für geschäftskritische Systeme.'],
     products:['Products & Platforms | Clouds Sky','OpenKubes Open-Source-Kubernetes-Framework und Kubernautic Agentic AI Operations. Engineering-Beiträge von Clouds Sky.'],
@@ -20,6 +21,7 @@ const meta = {
     privacy:['Datenschutz | Clouds Sky','Informationen zum Datenschutz auf der Website der Clouds Sky GmbH.']
   },
   en:{
+    'managed-services/managed-kubernetes':['Managed Kubernetes Services | Clouds Sky','Enterprise Kubernetes engineering, lifecycle management, support and individually scoped operations.'],
     'managed-services':['Enterprise Managed Services | Clouds Sky','Individually scoped managed services for Kubernetes, sovereign cloud, security and IT operations.'],
     home:['Clouds Sky | Software & Systems Engineering','Independent architecture, software engineering, systems integration and cloud expertise for business-critical systems.'],
     products:['Products & Platforms | Clouds Sky','Explore OpenKubes, the open-source Kubernetes framework, and Kubernautic agentic Kubernetes operations, supported by engineering expertise.'],
@@ -39,13 +41,13 @@ const meta = {
 const escapeHtml = value => value.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;');
 
 const source = fs.readFileSync('assets/site.js', 'utf8');
-const pages = ['home','enterprise','managed-services','products','company','work','method','insights','architecture-decisions','event-driven-architecture','contact','imprint','privacy'];
+const pages = ['home','enterprise','managed-services','managed-services/managed-kubernetes','products','company','work','method','insights','architecture-decisions','event-driven-architecture','contact','imprint','privacy'];
 let written = 0;
 for (const lang of ['de','en']) {
   for (const page of pages) {
     const file = path.join(lang, page === 'home' ? '' : page, 'index.html');
     const html = fs.readFileSync(file, 'utf8');
-    const root = page === 'home' ? '../' : '../../';
+    const root = '../'.repeat(page === 'home' ? 1 : page.split('/').length + 1);
     let output = '';
     const body = {
       dataset: {lang, page, root},

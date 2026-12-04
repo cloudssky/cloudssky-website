@@ -18,7 +18,7 @@ if(!fs.existsSync('assets/hero-ocean.svg'))fail('Hero ocean SVG missing');
 const ocean=fs.readFileSync('assets/hero-ocean.svg','utf8');
 if(!ocean.includes('<svg')||!ocean.includes('id="sea"'))fail('Hero ocean SVG invalid');
 if(!css.includes('csg-ocean-swell')||!css.includes('hero-ocean.svg'))fail('Hero ocean visual missing');
-const pages=['home','enterprise','managed-services','products','company','work','method','insights','architecture-decisions','event-driven-architecture','contact','imprint','privacy'];
+const pages=['home','enterprise','managed-services','managed-services/managed-kubernetes','products','company','work','method','insights','architecture-decisions','event-driven-architecture','contact','imprint','privacy'];
 let passed=0;
 const errors=[];
 function fail(s){errors.push(s)}
@@ -37,6 +37,8 @@ for(const lang of ['de','en']){
     if(!html.includes('/products/') && !html.includes('products/'))fail(file+': products navigation missing');
     if(!html.includes('/managed-services/'))fail(file+': managed services navigation missing');
     if(page==='managed-services' && ((html.match(/class="managed-card"/g)||[]).length!==6 || !html.includes('aria-current="page"')))fail(file+': managed services content or active navigation missing');
+    if(page==='managed-services' && !html.includes('/managed-services/managed-kubernetes/'))fail(file+': Kubernetes detail link missing');
+    if(page==='managed-services/managed-kubernetes' && ((html.match(/class="managed-card"/g)||[]).length!==13 || !html.includes('class="kube-table"') || !html.includes('Roadmap')))fail(file+': Kubernetes modules, packages or roadmap disclaimer missing');
     if(page==='products' && (!html.includes('https://openkubes.org/') || !html.includes('https://kubernautic.com/')))fail(file+': product destination links missing');
     if(page==='home' && !html.includes('class="product-grid"'))fail(file+': homepage product cards missing');
     for(const link of ['architecture-decisions/','event-driven-architecture/']){

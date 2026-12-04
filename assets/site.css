@@ -932,3 +932,6 @@
 @media(max-width:1100px){.navigation>.managed-nav{display:none}}
 @media(max-width:900px){.managed-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.mobile-primary{flex-wrap:wrap;justify-content:center;column-gap:18px;row-gap:8px}}
 @media(max-width:560px){.managed-grid{grid-template-columns:1fr}.managed-card{padding:22px}}
+
+/* Managed Kubernetes detail: scoped styles and keyboard-scrollable comparison. */
+.kube-hero-actions{margin:18px 0 42px}.kube-packages{margin-bottom:28px}.kube-packages .text-link{margin-top:auto}.kube-table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:#fff;margin:24px 0}.kube-table-wrap:focus-visible{outline:3px solid #157cac;outline-offset:3px}.kube-table{border-collapse:collapse;width:100%;min-width:650px;text-align:left;font-size:.9rem}.kube-table caption{text-align:left;padding:16px;font-weight:700}.kube-table th,.kube-table td{padding:14px 16px;border-top:1px solid var(--line);vertical-align:top}.kube-table thead th{background:#edf5fb;color:#102338}.kube-table tbody th{width:34%;font-weight:650}.kube-table td{color:#49627d}
