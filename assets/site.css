@@ -950,3 +950,15 @@
 .managed-dropdown a[aria-current="location"],.menu .dropdown .managed-menu-section a[aria-current="location"]{background:#dceffc;color:#074e7d;font-weight:750;box-shadow:inset 3px 0 0 #1688c5}
 
 .service-scope-note{max-width:76ch;color:#49627d;line-height:1.75;margin-bottom:32px}.service-detail-grid .managed-card{min-height:180px}.pillset a.pill{text-decoration:none}.pillset a.pill:hover,.pillset a.pill:focus-visible{outline:2px solid #1688c5;outline-offset:2px}
+
+/* Early Access on product cards and the Managed Kubernetes detail page. */
+.product-card-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-top:auto}
+.product-card-actions .product-external{margin-top:0}
+.kubernautic-early-access{min-height:44px;width:auto;white-space:nowrap}
+.product-card-actions .kubernautic-early-access{background:#77cfe0;border-color:#77cfe0;color:var(--navy)}
+.product-card-actions .kubernautic-early-access:hover{background:#b2edf3;border-color:#b2edf3}
+.product-card-actions .kubernautic-early-access:focus-visible{outline-color:#b2edf3}
+.kube-early-access{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;justify-content:space-between;margin-top:24px;padding:20px 24px;background:var(--ice);border:1px solid var(--line);border-radius:12px}
+.kube-early-access>div{flex:1 1 420px;min-width:0}
+.kube-early-access h2{color:var(--navy);font-size:clamp(1.1rem,2vw,1.35rem);letter-spacing:-.02em;margin:0 0 6px}
+.kube-early-access p{color:var(--blue);font-size:.95rem;margin:0}

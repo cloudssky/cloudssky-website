@@ -70,6 +70,11 @@ for(const lang of ['de','en']){
       if(html.indexOf('home-expertise')>html.indexOf('home-managed-services'))fail(file+': managed services must follow engineering disciplines');
     }
     if(page==='home' && !html.includes('class="product-grid"'))fail(file+': homepage product cards missing');
+    const earlyAccessLinks=[...html.matchAll(/<a class="button kubernautic-early-access" href="([^"]+)" target="_blank" rel="noopener noreferrer"/g)];
+    const expectedEarlyAccess=['home','products','managed-services/managed-kubernetes'].includes(page)?1:0;
+    const earlyAccessUrl='https://kubernautic.com/'+(lang==='de'?'de/':'')+'early-access/';
+    if(earlyAccessLinks.length!==expectedEarlyAccess || earlyAccessLinks.some(link=>link[1]!==earlyAccessUrl))
+      fail(file+': expected the localized Early Access link only on the homepage, Products and Managed Kubernetes');
     for(const link of ['architecture-decisions/','event-driven-architecture/']){
       if(!html.includes(link))fail(file+': submenu link missing '+link);
     }
