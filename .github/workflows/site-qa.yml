@@ -2,7 +2,7 @@ name: Validate website pull request
 on:
   pull_request:
     branches: [main, 'feat/managed-services-*', 'feat/managed-kubernetes-*', 'docs/managed-services-*']
-    paths: ['de/**', 'en/**', 'assets/**', 'scripts/**', 'sitemap.xml', '.github/workflows/site-qa.yml']
+    paths: ['de/**', 'en/**', 'assets/**', 'scripts/**', 'index.html', 'sitemap.xml', '.github/workflows/site-qa.yml']
   workflow_dispatch:
 permissions:
   contents: read
