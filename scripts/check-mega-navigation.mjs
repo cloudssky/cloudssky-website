@@ -3,6 +3,9 @@ import { readFileSync, readdirSync } from 'node:fs';
 
 const read = file => readFileSync(file, 'utf8');
 const site = 'https://cloudssky.com';
+const earlyAccess = 'https://kubernautic.com/early-access/';
+const earlyAccessUrl = locale => locale === 'de' ? 'https://kubernautic.com/de/early-access/' : earlyAccess;
+const earlyAccessClaim = { en: 'Kubernetes Anywhere. One AI Platform.', de: 'Kubernetes überall. Eine KI-Plattform.' };
 const categories = ['solutions', 'services', 'technologies', 'insights', 'company'];
 const labels = {
   en: ['Solutions', 'Services', 'Technologies', 'Insights', 'Company'],
@@ -12,9 +15,9 @@ const serviceRoutes = ['', 'managed-kubernetes/', 'managed-sovereign-cloud/', 's
   'observability-sre/', 'applications-integration/', 'ai-infrastructure/'];
 const requiredDestinations = {
   solutions: ['enterprise/', 'enterprise/#cloud-transformation', '#ai-for-infrastructure',
-    '#infrastructure-for-ai', 'enterprise/#platform-engineering', 'managed-services/#managed-sovereign-cloud'],
+    '#infrastructure-for-ai', 'enterprise/#platform-engineering', 'managed-services/#managed-sovereign-cloud', earlyAccess],
   services: serviceRoutes.map(path => 'managed-services/' + path),
-  technologies: ['enterprise/#technology-landscape', 'products/', 'https://openkubes.org/', 'https://kubernautic.com/'],
+  technologies: ['enterprise/#technology-landscape', 'products/', 'https://openkubes.org/', 'https://kubernautic.com/', earlyAccess],
   insights: ['insights/', 'architecture-decisions/', 'event-driven-architecture/'],
   company: ['company/', 'work/', 'method/', 'contact/'],
 };
@@ -25,6 +28,7 @@ const legacy = new Map([
 
 function checkDestination(url, locale) {
   if (url.origin !== site) {
+    if (url.href === earlyAccessUrl(locale)) return earlyAccess;
     assert(['https://openkubes.org/', 'https://kubernautic.com/'].includes(url.href), url.href);
     return url.href;
   }
@@ -43,9 +47,21 @@ function checkLayout(nav, variant, current, locale) {
     assert.equal(name, variant + '-site-menus');
     assert.equal(controls, variant + '-mega-' + id);
     assert(panel.includes('id="' + controls + '"'));
-    assert.equal([...panel.matchAll(/class="mega-feature"/g)].length, 2);
+    assert.equal([...panel.matchAll(/class="mega-feature(?: mega-early-access)?"/g)].length, id === 'solutions' ? 3 : 2);
+    if (id === 'solutions') {
+      assert(panel.includes('class="mega-feature mega-early-access" href="' + earlyAccessUrl(locale) + '"'));
+      assert(panel.includes('assets/ai-capabilities/okai-signet.svg" alt=""'));
+      assert(panel.includes('class="mega-description">' + earlyAccessClaim[locale] + '</span>'));
+    } else {
+      assert(!panel.includes('mega-early-access'));
+    }
+    if (id === 'technologies') {
+      const productWebsites = panel.match(/<p class="mega-group-title"[^>]*>([^<]+)<\/p><ul[^>]*>([\s\S]*?)<\/ul>/);
+      assert.equal(productWebsites?.[1], locale === 'de' ? 'Produktwebsites' : 'Product websites');
+      assert(productWebsites[2].includes('<a class="mega-link" href="' + earlyAccessUrl(locale) + '"'));
+    }
     assert(panel.includes('class="mega-group-title"') && panel.includes('<ul aria-labelledby='));
-    const destinations = [...panel.matchAll(/<a class="mega-(?:feature|link)" href="([^"]+)"([^>]*)>/g)].map(([, href, attrs]) => {
+    const destinations = [...panel.matchAll(/<a class="mega-(?:feature(?: mega-early-access)?|link)" href="([^"]+)"([^>]*)>/g)].map(([, href, attrs]) => {
       const url = new URL(href, current);
       assert.equal(attrs.includes('aria-current="page"'), url.href === current.href);
       if (url.origin !== site) assert(attrs.includes('target="_blank" rel="noopener noreferrer"'));
