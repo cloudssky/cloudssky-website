@@ -865,11 +865,89 @@
   font-weight: 750;
 }
 .hero-ai-promise + p { margin-top: 0; }
-.home-ai-engineering { margin-bottom: 30px; }
-.home-ai-pillars { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.home-ai-pillars .text-link { margin-top: auto; }
-@media (max-width: 560px) {
-  .home-ai-pillars { grid-template-columns: 1fr; }
+/* Homepage AI services: each image shares its card's column at every width. */
+.home-ai-engineering {
+  padding-block: clamp(42px, 5vw, 66px);
+  background: linear-gradient(180deg, #f8fbfd, var(--ice));
+  border-top: 1px solid var(--line);
+}
+.home-ai-intro { margin-bottom: 8px; }
+.home-ai-intro .eyebrow { margin-bottom: 12px; }
+.home-ai-intro h2 {
+  margin-bottom: 10px;
+  font-size: clamp(2.15rem, 3.8vw, 3.45rem);
+  text-wrap: balance;
+}
+.home-ai-intro > p:last-child {
+  margin: 0;
+  color: var(--blue);
+  font-weight: 650;
+}
+.home-ai-pillars {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(14px, 2vw, 22px);
+}
+.home-ai-pillars::before {
+  content: "";
+  position: absolute;
+  inset: clamp(111px, 14vw, 170px) 14% auto;
+  border-top: 1px dashed #84bfd8;
+}
+.home-ai-pillar {
+  position: relative;
+  min-width: 0;
+  display: grid;
+  grid-template-rows: auto 1fr;
+}
+.ai-motif {
+  display: grid;
+  place-items: end center;
+  height: clamp(180px, 20vw, 242px);
+}
+.ai-motif-frame {
+  position: relative;
+  width: min(100%, 340px);
+  aspect-ratio: 264 / 188;
+}
+.ai-motif-frame > img:first-child {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.ai-motif-frame > .ai-motif-signet {
+  position: absolute;
+  inset: 41% auto auto 50%;
+  width: 14%;
+  height: auto;
+  transform: translate(-50%, -50%);
+}
+.home-ai-pillar .managed-card {
+  padding: clamp(16px, 2vw, 24px);
+  gap: 8px;
+  border-top-color: #9dcce2;
+}
+.home-ai-pillar .managed-card h3 {
+  font-size: clamp(1.25rem, 2vw, 1.65rem);
+  overflow-wrap: anywhere;
+}
+.home-ai-pillar .managed-card .ai-domain {
+  color: #225b84;
+  font-weight: 750;
+}
+.home-ai-pillar .text-link {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  margin-top: auto;
+}
+.home-ai-engineering a:focus-visible { outline: 2px solid #126a9b; outline-offset: 3px; }
+@media (max-width: 740px) {
+  .home-ai-pillars { grid-template-columns: 1fr; gap: 12px; }
+  .home-ai-pillars::before { content: none; }
+  .ai-motif { height: 154px; }
+  .ai-motif-frame { width: min(100%, 216px); }
 }
 
 /* Fragment navigation: visible persistent selection, even for cards sharing a row. */
