@@ -42,26 +42,16 @@ for(const lang of ['de','en']){
     }
     if(!html.includes('class="logo"'))fail(file+': primary logo missing');
     if(!html.includes('class="language-menu"'))fail(file+': language dropdown missing');
-    if(!html.includes('class="nav-section"'))fail(file+': expandable sections missing');
-    if(!html.includes('class="mobile-contact"'))fail(file+': mobile contact entry missing');
-    if(!html.includes('/products/') && !html.includes('products/'))fail(file+': products navigation missing');
-    if(!html.includes('/managed-services/'))fail(file+': managed services navigation missing');
-    for(const cls of ['managed-nav','managed-mobile','nav-section managed-menu-section']){
-      if(!html.includes('class="'+cls+'"'))fail(file+': missing managed disclosure '+cls);
-    }
     const managedIds=["managed-sovereign-cloud","security-resilience","observability-sre","applications-integration","ai-infrastructure"];
     for(const id of managedIds){
       if(!html.includes('/managed-services/'+id+'/"'))fail(file+': missing managed service detail link '+id);
       if(page==='managed-services' && !html.includes('id="'+id+'" tabindex="-1"'))fail(file+': missing focusable managed service anchor '+id);
     }
-    if(page.startsWith('managed-services')&&!html.includes('class="managed-nav" data-active-section="true"'))fail(file+': managed section not active');
     if(page==='managed-services' && ((html.match(/class="managed-card"/g)||[]).length!==6 || !html.includes('aria-current="page"')))fail(file+': managed services content or active navigation missing');
     if(page==='managed-services' && !html.includes('/managed-services/managed-kubernetes/'))fail(file+': Kubernetes detail link missing');
     if(page==='managed-services/managed-kubernetes' && ((html.match(/class="managed-card"/g)||[]).length!==13 || !html.includes('class="kube-table"') || !html.includes('Roadmap')))fail(file+': Kubernetes modules, packages or roadmap disclaimer missing');
     if(["managed-services/managed-sovereign-cloud","managed-services/security-resilience","managed-services/observability-sre","managed-services/applications-integration","managed-services/ai-infrastructure"].includes(page)){
       if((html.match(/class="managed-card"/g)||[]).length!==6||!html.includes('class="service-scope-note"'))fail(file+': service detail content missing');
-      const currentLinks=[...html.matchAll(/<a href="([^"]+)" aria-current="page">/g)].filter(m=>m[1].endsWith('/'+page+'/'));
-      if(currentLinks.length!==3)fail(file+': expected three exact active service menu links');
     }
     if(page==='products' && (!html.includes('https://openkubes.org/') || !html.includes('https://kubernautic.com/')))fail(file+': product destination links missing');
     if(page==='home'){
@@ -111,8 +101,6 @@ for(const lang of ['de','en']){
     if(page==='privacy' && /STATUS: PRÜFENTWURF|STATUS: REVIEW DRAFT|legal-review/.test(html))fail(file+': internal draft warning remains in public privacy notice');
     if(page==='privacy' && !['GitHub Pages','Cloudflare','Google Workspace','Calendly','csg-privacy-notice-v1','10. November 2026'].some(s=>html.includes(s)))fail(file+': privacy provider details missing');
     if(page==='privacy' && !['GitHub Pages','Cloudflare','Google Workspace','Calendly','csg-privacy-notice-v1'].every(s=>html.includes(s)))fail(file+': privacy provider section incomplete');
-    if(['enterprise','company','method','work','insights','architecture-decisions','event-driven-architecture'].includes(page) && !html.includes('aria-current="page"'))
-      fail(file+': active navigation missing');
     if(page==='home'){
       if(!html.includes(lang==='de'?'Automobilindustrie':'Automotive'))fail(file+': industry ticker missing');
       if(/Volkswagen|Bayer Business Services|MAN \/ SYNAOS|Deutsche Post|DKV Mobility|ZEISS/.test(html))fail(file+': customer reference exposed');

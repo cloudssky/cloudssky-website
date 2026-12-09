@@ -22,6 +22,8 @@ jobs:
         run: node scripts/prerender.mjs
       - name: Verify site output and links
         run: node scripts/check-site.mjs
+      - name: Verify bilingual mega navigation
+        run: node scripts/check-mega-navigation.mjs
       - name: Package reviewable static site
         uses: actions/upload-artifact@v4
         with:
