@@ -1118,6 +1118,28 @@ details[open] > summary > .mega-chevron {
   line-height: 1.45;
   font-size: .87rem;
 }
+[data-mega-menu="solutions"] .mega-featured {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-flow: row;
+}
+.mega-feature.mega-early-access {
+  grid-column: 1 / -1;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 4px 12px;
+  min-height: 0;
+  padding: 14px 16px;
+  border-color: #9dcce2;
+  background: #e8f4fc;
+}
+.mega-early-access .mega-icon {
+  grid-row: span 2;
+  background: #f8fcff;
+}
+.mega-feature.mega-early-access:focus-visible { background: #dcedf8; }
+@media (hover: hover) {
+  .mega-feature.mega-early-access:hover { background: #dcedf8; }
+}
 .mega-group { border-inline-start: 1px solid var(--line); padding-inline-start: 14px; }
 .mega-group-title {
   color: #49627d;
@@ -1187,6 +1209,7 @@ details[open] > summary > .mega-chevron {
   .header .language-menu > summary, .mega-toggle { min-height: 44px; }
   .mega-toggle { width: 44px; height: 44px; }
   .mobile-nav .mega-featured, .mobile-nav .mega-groups { grid-auto-flow: row; gap: 8px; }
+  [data-mega-menu="solutions"] .mega-featured { grid-template-columns: minmax(0, 1fr); }
   .mobile-nav .mega-panel { gap: 14px; }
   .mobile-nav .mega-feature {
     grid-template-columns: auto minmax(0, 1fr);
