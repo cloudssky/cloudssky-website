@@ -119,6 +119,7 @@
  .client-end .rail-pause{min-width:32px;min-height:36px}
 }
 @media(max-width:350px){
+ .footer-top > :last-child { overflow-wrap: anywhere; }
  .client-end{flex-basis:145px}
  .client-end .client-note{font-size:.65rem}
 }
@@ -903,6 +904,8 @@
   align-items: center;
   gap: clamp(6px, 1vw, 15px);
 }
+/* Keep the pointer inside the navigation while it crosses the header gutter. */
+.desktop-nav { align-self: stretch; }
 .header-actions { flex: none; }
 .header-booking {
   min-height: 46px;

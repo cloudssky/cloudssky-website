@@ -18,6 +18,8 @@ jobs:
         run: node --check assets/site.js
       - name: Verify managed service navigation behavior
         run: node scripts/check-managed-navigation.mjs
+      - name: Verify desktop hover timing and input handling
+        run: node --test scripts/check-menu-hover.mjs
       - name: Pre-render all localized routes
         run: node scripts/prerender.mjs
       - name: Verify site output and links

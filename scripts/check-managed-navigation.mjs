@@ -7,7 +7,7 @@ assert.ok(!/\.managed-card[^{}]*:target/.test(css),'stale CSS :target can highli
 assert.ok(css.includes('.managed-card.is-managed-target{'),'selected card styling missing');
 const source=fs.readFileSync('assets/site.js','utf8');
 const start=source.indexOf('// Keep the fragment, selected service card');
-const end=source.indexOf('const navigation = document.querySelector',start);
+const end=source.indexOf('const openDelay =',start);
 assert.ok(start>=0&&end>start,'managed navigation block missing');
 const ids=['managed-kubernetes','managed-sovereign-cloud','security-resilience','observability-sre','applications-integration','ai-infrastructure'];
 for(const lang of ['de','en']){
