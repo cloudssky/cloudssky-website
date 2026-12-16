@@ -157,9 +157,7 @@ if (page === autonomyInsightRoute) {
     <p><a class="text-link" href="https://openkubes.org/blog/autonomy-is-earned-not-promised/">Read the complete original on OpenKubes <span aria-hidden="true">↗</span></a></p>
   `;
   html = intro('Insights / Platform Engineering', autonomyInsightTitle, autonomyInsightSummary)
-    + '<section class="section"><article class="wrap insight-article">' + perspective
-    + '<a class="text-link" href="' + url('insights') + '"><span aria-hidden="true">←</span> '
-    + (de ? 'Zurück zu Clouds Sky Insights' : 'Back to Clouds Sky Insights') + '</a></article></section>';
+    + '<section class="section"><article class="wrap insight-article">' + perspective + '</article></section>';
 }
 if (page === 'insights') {
   const visual = '<div class="autonomy-visual-track"><span></span><span></span><span></span><span></span></div>';
