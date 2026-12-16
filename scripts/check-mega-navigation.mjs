@@ -18,7 +18,7 @@ const requiredDestinations = {
     '#infrastructure-for-ai', 'enterprise/#platform-engineering', 'managed-services/#managed-sovereign-cloud', earlyAccess],
   services: serviceRoutes.map(path => 'managed-services/' + path),
   technologies: ['enterprise/#technology-landscape', 'products/', 'https://openkubes.org/', 'https://kubernautic.com/', earlyAccess],
-  insights: ['insights/', 'architecture-decisions/', 'event-driven-architecture/'],
+  insights: ['insights/', 'architecture-decisions/', 'insights/autonomy-in-kubernetes-operations/', 'event-driven-architecture/'],
   company: ['company/', 'work/', 'method/', 'contact/'],
 };
 const legacy = new Map([
@@ -112,6 +112,6 @@ for (const locale of ['en', 'de']) {
   }
 }
 assert.deepEqual(inventories.en, inventories.de);
-assert.equal(pages, 38);
+assert.equal(pages, 40);
 assert.equal(redirects, 8);
-console.log('Mega navigation passed: 38 rendered routes, 8 localized redirects, 5 menus per layout, EN/DE route and anchor parity.');
+console.log('Mega navigation passed: 40 rendered routes, 8 localized redirects, 5 menus per layout, EN/DE route and anchor parity.');

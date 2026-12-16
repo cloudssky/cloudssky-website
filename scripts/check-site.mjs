@@ -19,7 +19,7 @@ const ocean=fs.readFileSync('assets/hero-ocean.svg','utf8');
 if(!ocean.includes('<svg')||!ocean.includes('id="sea"'))fail('Hero ocean SVG invalid');
 if(!css.includes('csg-ocean-swell')||!css.includes('hero-ocean.svg'))fail('Hero ocean visual missing');
 const sitemap=fs.readFileSync('sitemap.xml','utf8');
-const pages=['home','enterprise','managed-services','managed-services/managed-kubernetes','managed-services/managed-sovereign-cloud','managed-services/security-resilience','managed-services/observability-sre','managed-services/applications-integration','managed-services/ai-infrastructure','products','company','work','method','insights','architecture-decisions','event-driven-architecture','contact','imprint','privacy'];
+const pages=['home','enterprise','managed-services','managed-services/managed-kubernetes','managed-services/managed-sovereign-cloud','managed-services/security-resilience','managed-services/observability-sre','managed-services/applications-integration','managed-services/ai-infrastructure','products','company','work','method','insights','insights/autonomy-in-kubernetes-operations','architecture-decisions','event-driven-architecture','contact','imprint','privacy'];
 let passed=0;
 const errors=[];
 function fail(s){errors.push(s)}
