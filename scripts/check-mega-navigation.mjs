@@ -112,6 +112,6 @@ for (const locale of ['en', 'de']) {
   }
 }
 assert.deepEqual(inventories.en, inventories.de);
-assert.equal(pages, 38);
+assert.equal(pages, 40);
 assert.equal(redirects, 8);
-console.log('Mega navigation passed: 38 rendered routes, 8 localized redirects, 5 menus per layout, EN/DE route and anchor parity.');
+console.log('Mega navigation passed: 40 rendered routes, 8 localized redirects, 5 menus per layout, EN/DE route and anchor parity.');

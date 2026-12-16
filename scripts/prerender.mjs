@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
+import { autonomyInsightRoute, openKubesOriginals } from './insight-canonicals.mjs';
 
 const meta = {
   de:{
@@ -19,6 +20,7 @@ const meta = {
 
     method:['Engineering Method | Clouds Sky','Von Requirements zu Contracts, ADRs und Engineering Evidence: nachvollziehbare Architekturentscheidungen in der Praxis.'],
     insights:['Insights & Research | Clouds Sky','Fachliche Perspektiven auf Event-Driven Architecture, Softwarearchitektur, AI Engineering und Quantum Research.'],
+    [autonomyInsightRoute]:['Autonomie braucht Nachweise. | Clouds Sky','Was OpenKubes für L1–L3 demonstriert hat und welche Nachweise eine Betriebsmaßnahme für den Produktionseinsatz braucht.'],
     'architecture-decisions':['Architecture Decisions in Practice | Clouds Sky','ADRs, Architecture Contracts und überprüfbare Engineering-Ergebnisse für langlebige Systeme.'],
     'event-driven-architecture':['Event-Driven Architecture | Clouds Sky','Event Contracts, Delivery Semantics, Idempotenz und resilienter Betrieb von Messaging-Systemen.'],
     contact:['Projekt besprechen | Clouds Sky','Sprechen Sie mit Clouds Sky über Software Engineering, Systems Integration, Cloud und Data Engineering.'],
@@ -41,6 +43,7 @@ const meta = {
 
     method:['Engineering Method | Clouds Sky','Engineering from requirements and contracts to architecture decisions, implementation and evidence.'],
     insights:['Insights & Research | Clouds Sky','Engineering perspectives on event-driven architecture, software design, AI engineering and quantum research.'],
+    [autonomyInsightRoute]:['Autonomy needs evidence. | Clouds Sky','What OpenKubes demonstrated for L1–L3 and what it takes to qualify a specific operational action for production.'],
     'architecture-decisions':['Architecture Decisions in Practice | Clouds Sky','Architecture Decision Records, explicit contracts and engineering evidence for durable software systems.'],
     'event-driven-architecture':['Event-Driven Architecture | Clouds Sky','Event contracts, delivery semantics, idempotency and resilient messaging operations.'],
     contact:['Discuss a Project | Clouds Sky','Connect with Clouds Sky for software architecture, systems integration, cloud and data engineering.'],
@@ -51,7 +54,7 @@ const meta = {
 const escapeHtml = value => value.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;');
 
 const source = fs.readFileSync('assets/site.js', 'utf8');
-const pages = ['home','enterprise','managed-services','managed-services/managed-kubernetes','managed-services/managed-sovereign-cloud','managed-services/security-resilience','managed-services/observability-sre','managed-services/applications-integration','managed-services/ai-infrastructure','products','company','work','method','insights','architecture-decisions','event-driven-architecture','contact','imprint','privacy'];
+const pages = ['home','enterprise','managed-services','managed-services/managed-kubernetes','managed-services/managed-sovereign-cloud','managed-services/security-resilience','managed-services/observability-sre','managed-services/applications-integration','managed-services/ai-infrastructure','products','company','work','method','insights',autonomyInsightRoute,'architecture-decisions','event-driven-architecture','contact','imprint','privacy'];
 let written = 0;
 for (const lang of ['de','en']) {
   for (const page of pages) {
@@ -80,12 +83,13 @@ for (const lang of ['de','en']) {
     const marker = '<script src="' + root + 'assets/site.js" defer></script>';
     if (!html.includes(marker)) throw new Error('Render marker missing: ' + file);
     const [title,description]=meta[lang][page];
-    const canonical='https://cloudssky.com/'+lang+'/'+(page==='home'?'':page+'/');
+    const originals = page === autonomyInsightRoute ? openKubesOriginals : undefined;
+    const canonical=originals?.[lang] ?? 'https://cloudssky.com/'+lang+'/'+(page==='home'?'':page+'/');
     let documentHtml=html.replace(marker, output + marker);
     documentHtml=documentHtml.replace(/<title>[^<]*<\/title>/,'<title>'+escapeHtml(title)+'</title>');
     documentHtml=documentHtml.replace(/<meta name="description" content="[^"]*">/,'<meta name="description" content="'+escapeHtml(description)+'">');
     // Normalize social tags rather than appending duplicates to existing homepage metadata.
-    const social=[['property','og:type','website'],['property','og:site_name','Clouds Sky'],['property','og:locale',lang==='de'?'de_DE':'en_US'],['property','og:title',title],['property','og:description',description],['property','og:url',canonical],['property','og:image','https://cloudssky.com/og-image.png'],['property','og:image:alt','Clouds Sky — WE DO.'],['name','twitter:card','summary_large_image'],['name','twitter:title',title],['name','twitter:description',description],['name','twitter:image','https://cloudssky.com/og-image.png']];
+    const social=[['property','og:type',originals ? 'article' : 'website'],['property','og:site_name','Clouds Sky'],['property','og:locale',lang==='de'?'de_DE':'en_US'],['property','og:title',title],['property','og:description',description],['property','og:url',canonical],['property','og:image','https://cloudssky.com/og-image.png'],['property','og:image:alt','Clouds Sky — WE DO.'],['name','twitter:card','summary_large_image'],['name','twitter:title',title],['name','twitter:description',description],['name','twitter:image','https://cloudssky.com/og-image.png']];
     for(const [attr,key,value] of social){
       const tag='<meta '+attr+'="'+key+'" content="'+escapeHtml(value)+'">';
       const existing=new RegExp('<meta '+attr+'="'+key+'"[^>]*>','g');
@@ -94,7 +98,8 @@ for (const lang of ['de','en']) {
     const route=page==='home'?'':page+'/';
     documentHtml=documentHtml.replace(/<link rel="alternate" hreflang="(?:de|en)"[^>]*>/g,'');
     for(const locale of ['de','en']){
-      documentHtml=documentHtml.replace('</head>','<link rel="alternate" hreflang="'+locale+'" href="https://cloudssky.com/'+locale+'/'+route+'"></head>');
+      const alternate = originals?.[locale] ?? 'https://cloudssky.com/'+locale+'/'+route;
+      documentHtml=documentHtml.replace('</head>','<link rel="alternate" hreflang="'+locale+'" href="'+alternate+'"></head>');
     }
     fs.writeFileSync(file, documentHtml);
     written++;
