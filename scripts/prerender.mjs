@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
-import { autonomyInsightRoute, openKubesOriginals } from './insight-canonicals.mjs';
+const autonomyInsightRoute = 'insights/autonomy-in-kubernetes-operations';
 
 const meta = {
   de:{
@@ -83,13 +83,12 @@ for (const lang of ['de','en']) {
     const marker = '<script src="' + root + 'assets/site.js" defer></script>';
     if (!html.includes(marker)) throw new Error('Render marker missing: ' + file);
     const [title,description]=meta[lang][page];
-    const originals = page === autonomyInsightRoute ? openKubesOriginals : undefined;
-    const canonical=originals?.[lang] ?? 'https://cloudssky.com/'+lang+'/'+(page==='home'?'':page+'/');
+    const canonical='https://cloudssky.com/'+lang+'/'+(page==='home'?'':page+'/');
     let documentHtml=html.replace(marker, output + marker);
     documentHtml=documentHtml.replace(/<title>[^<]*<\/title>/,'<title>'+escapeHtml(title)+'</title>');
     documentHtml=documentHtml.replace(/<meta name="description" content="[^"]*">/,'<meta name="description" content="'+escapeHtml(description)+'">');
     // Normalize social tags rather than appending duplicates to existing homepage metadata.
-    const social=[['property','og:type',originals ? 'article' : 'website'],['property','og:site_name','Clouds Sky'],['property','og:locale',lang==='de'?'de_DE':'en_US'],['property','og:title',title],['property','og:description',description],['property','og:url',canonical],['property','og:image','https://cloudssky.com/og-image.png'],['property','og:image:alt','Clouds Sky — WE DO.'],['name','twitter:card','summary_large_image'],['name','twitter:title',title],['name','twitter:description',description],['name','twitter:image','https://cloudssky.com/og-image.png']];
+    const social=[['property','og:type',page === autonomyInsightRoute ? 'article' : 'website'],['property','og:site_name','Clouds Sky'],['property','og:locale',lang==='de'?'de_DE':'en_US'],['property','og:title',title],['property','og:description',description],['property','og:url',canonical],['property','og:image','https://cloudssky.com/og-image.png'],['property','og:image:alt','Clouds Sky — WE DO.'],['name','twitter:card','summary_large_image'],['name','twitter:title',title],['name','twitter:description',description],['name','twitter:image','https://cloudssky.com/og-image.png']];
     for(const [attr,key,value] of social){
       const tag='<meta '+attr+'="'+key+'" content="'+escapeHtml(value)+'">';
       const existing=new RegExp('<meta '+attr+'="'+key+'"[^>]*>','g');
@@ -98,8 +97,7 @@ for (const lang of ['de','en']) {
     const route=page==='home'?'':page+'/';
     documentHtml=documentHtml.replace(/<link rel="alternate" hreflang="(?:de|en)"[^>]*>/g,'');
     for(const locale of ['de','en']){
-      const alternate = originals?.[locale] ?? 'https://cloudssky.com/'+locale+'/'+route;
-      documentHtml=documentHtml.replace('</head>','<link rel="alternate" hreflang="'+locale+'" href="'+alternate+'"></head>');
+      documentHtml=documentHtml.replace('</head>','<link rel="alternate" hreflang="'+locale+'" href="https://cloudssky.com/'+locale+'/'+route+'"></head>');
     }
     fs.writeFileSync(file, documentHtml);
     written++;

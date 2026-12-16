@@ -1,6 +1,5 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { autonomyInsightRoute, openKubesOriginals } from './insight-canonicals.mjs';
 
 if(!fs.existsSync('assets/engineering-digital-wave.svg'))fail('Missing Volkswagen procedural vector wave asset');
 const wave=fs.readFileSync('assets/engineering-digital-wave.svg','utf8');
@@ -20,7 +19,7 @@ const ocean=fs.readFileSync('assets/hero-ocean.svg','utf8');
 if(!ocean.includes('<svg')||!ocean.includes('id="sea"'))fail('Hero ocean SVG invalid');
 if(!css.includes('csg-ocean-swell')||!css.includes('hero-ocean.svg'))fail('Hero ocean visual missing');
 const sitemap=fs.readFileSync('sitemap.xml','utf8');
-const pages=['home','enterprise','managed-services','managed-services/managed-kubernetes','managed-services/managed-sovereign-cloud','managed-services/security-resilience','managed-services/observability-sre','managed-services/applications-integration','managed-services/ai-infrastructure','products','company','work','method','insights',autonomyInsightRoute,'architecture-decisions','event-driven-architecture','contact','imprint','privacy'];
+const pages=['home','enterprise','managed-services','managed-services/managed-kubernetes','managed-services/managed-sovereign-cloud','managed-services/security-resilience','managed-services/observability-sre','managed-services/applications-integration','managed-services/ai-infrastructure','products','company','work','method','insights','insights/autonomy-in-kubernetes-operations','architecture-decisions','event-driven-architecture','contact','imprint','privacy'];
 let passed=0;
 const errors=[];
 function fail(s){errors.push(s)}
@@ -32,16 +31,12 @@ for(const lang of ['de','en']){
     if(!html.includes('<main id="main">'))fail(file+': content not prerendered');
     if(!html.includes('<title>'))fail(file+': title missing');
     const route=page==='home'?'':page+'/';
-    const localUrl='https://cloudssky.com/'+lang+'/'+route;
-    const originals = page === autonomyInsightRoute ? openKubesOriginals : undefined;
-    const canonical = originals?.[lang] ?? localUrl;
+    const canonical='https://cloudssky.com/'+lang+'/'+route;
     if(!html.includes('<link rel="canonical" href="'+canonical+'">'))fail(file+': canonical mismatch');
     for(const locale of ['de','en']){
-      const alternate = originals?.[locale] ?? 'https://cloudssky.com/'+locale+'/'+route;
-      if(!html.includes('<link rel="alternate" hreflang="'+locale+'" href="'+alternate+'">'))fail(file+': language alternate missing '+locale);
+      if(!html.includes('<link rel="alternate" hreflang="'+locale+'" href="https://cloudssky.com/'+locale+'/'+route+'">'))fail(file+': language alternate missing '+locale);
     }
-    if(originals ? sitemap.includes('<loc>'+localUrl+'</loc>') : !sitemap.includes('<loc>'+localUrl+'</loc>'))
-      fail(file+': unexpected sitemap membership');
+    if(!sitemap.includes('<loc>'+canonical+'</loc>'))fail(file+': sitemap URL missing');
     for(const tag of ['property="og:title"','property="og:description"','property="og:url"','property="og:image"','name="twitter:card"']){
       if(html.split('<meta '+tag+' ').length!==2)fail(file+': social metadata missing or duplicate '+tag);
     }

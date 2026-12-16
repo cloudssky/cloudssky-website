@@ -18,7 +18,7 @@ const requiredDestinations = {
     '#infrastructure-for-ai', 'enterprise/#platform-engineering', 'managed-services/#managed-sovereign-cloud', earlyAccess],
   services: serviceRoutes.map(path => 'managed-services/' + path),
   technologies: ['enterprise/#technology-landscape', 'products/', 'https://openkubes.org/', 'https://kubernautic.com/', earlyAccess],
-  insights: ['insights/', 'architecture-decisions/', 'event-driven-architecture/'],
+  insights: ['insights/', 'architecture-decisions/', 'insights/autonomy-in-kubernetes-operations/', 'event-driven-architecture/'],
   company: ['company/', 'work/', 'method/', 'contact/'],
 };
 const legacy = new Map([
