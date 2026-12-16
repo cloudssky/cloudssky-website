@@ -130,7 +130,6 @@ const autonomyInsightSummary = de
   : "What OpenKubes demonstrated for L1–L3 and what it takes to qualify a specific operational action for production.";
 if (page === autonomyInsightRoute) {
   const perspective = de ? `
-    <div class="article-lede"><p>Engineering-Perspektive von Clouds Sky auf <a href="https://openkubes.org/blog/autonomie-wird-nicht-versprochen-sondern-verdient/">Arash Kaffamaneshs OpenKubes-Original „Autonomie wird nicht versprochen, sondern verdient.“</a> vom 16. Dezember 2026.</p></div>
     <p>Kubernetes versucht, den gewünschten Zustand wiederherzustellen. Ein Neustart kann Symptome beseitigen, während die Ursache bestehen bleibt. Für Betriebsteams zählt, welche Belege eine Maßnahme stützen und wer sie unter welchen Bedingungen ausführen darf. Die Architektur trennt Analyse, Autorisierung, Ausführung und Verifikation.</p>
     <h2>Was bereits demonstriert wurde</h2>
     <p><strong>L1 – Empfehlen in einem synthetischen Szenario.</strong> Die öffentliche Ask-OKAI-Demo zeigt eine evidenzgestützte Analyse in einer simulierten Umgebung. Bei fehlenden oder widersprüchlichen Belegen kann das System begründet auf eine Empfehlung verzichten. <a href="https://github.com/openkubes/ok-console/blob/4ef57a4d23075ee5ade5ebe863129a674aef6e35/docs/development/OKAI-QUICKSTART.md#set-up-the-public-mock">Synthetische Ask-OKAI-Demo</a></p>
@@ -142,9 +141,8 @@ if (page === autonomyInsightRoute) {
     <p>Für einen Produktionseinsatz braucht es insbesondere unabhängige Testfälle und Negativtests, einen definierten Wirkungsradius, einen sicheren Rückweg, überprüfte Serviceziele nach der Ausführung und die auditierbare Freigabe der exakten Regelversion. Im Shadow Mode lässt sich auswerten, was eine Regel empfohlen hätte. Ob die Maßnahme wirkt, zeigen kontrollierte Tests und freigegebene Ausführungen. Schlägt die Verifikation fehl, wird die Ausführungsbefugnis ausgesetzt, bis die Regel erneut qualifiziert ist.</p>
     <h2>Wie die Initiativen zusammenhängen</h2>
     <p>Clouds Sky unterstützt OpenKubes durch Engineering-Beiträge. Kubernautic ist eine eigenständige Produktinitiative. Die Early-Access-Sandbox zeigt kontrollierte, lesende Beobachtung synthetischer Workloads auf realen Kubernetes-Clustern. Managed Dedicated beschreibt ein geplantes Bereitstellungsmodell der Kubernautic-Zielarchitektur.</p>
-    <p><a class="text-link" href="https://openkubes.org/blog/autonomie-wird-nicht-versprochen-sondern-verdient/">Den vollständigen Originalbeitrag bei OpenKubes lesen</a></p>
+    <p><a class="text-link" href="https://openkubes.org/blog/autonomie-wird-nicht-versprochen-sondern-verdient/">Den vollständigen Originalbeitrag bei OpenKubes lesen <span aria-hidden="true">↗</span></a></p>
   ` : `
-    <div class="article-lede"><p>A Clouds Sky engineering perspective based on <a href="https://openkubes.org/blog/autonomy-is-earned-not-promised/">Arash Kaffamanesh’s OpenKubes original, “Autonomy Is Earned, Not Promised.”</a> of December 16, 2026.</p></div>
     <p>Kubernetes tries to restore the desired state. A restart can clear a symptom while its cause persists. Operations teams need to know what evidence supports an action and who can execute it under which conditions. The architecture separates analysis, authorization, execution and verification.</p>
     <h2>What has been demonstrated</h2>
     <p><strong>L1 – Recommendations in a synthetic scenario.</strong> The public Ask OKAI demo illustrates evidence-backed analysis in a simulated environment. The system can explain why it withholds a recommendation when evidence is missing or contradictory. <a href="https://github.com/openkubes/ok-console/blob/4ef57a4d23075ee5ade5ebe863129a674aef6e35/docs/development/OKAI-QUICKSTART.md#set-up-the-public-mock">Synthetic Ask OKAI demo</a></p>
@@ -156,11 +154,12 @@ if (page === autonomyInsightRoute) {
     <p>Production use calls for independent test cases and negative tests, a defined blast radius, a safe rollback, verification of service objectives after execution, and auditable approval of the exact rule version. Shadow mode captures what a rule would have recommended. Controlled tests and approved executions establish whether an intervention works. If verification fails, execution authority is suspended until the rule is requalified.</p>
     <h2>How the initiatives relate</h2>
     <p>Clouds Sky supports OpenKubes through engineering contributions. Kubernautic is a separate product initiative. Its Early Access Sandbox demonstrates controlled, read-only observation of synthetic workloads on real Kubernetes clusters. Managed Dedicated describes a planned deployment model in Kubernautic’s target architecture.</p>
-    <p><a class="text-link" href="https://openkubes.org/blog/autonomy-is-earned-not-promised/">Read the complete original on OpenKubes</a></p>
+    <p><a class="text-link" href="https://openkubes.org/blog/autonomy-is-earned-not-promised/">Read the complete original on OpenKubes <span aria-hidden="true">↗</span></a></p>
   `;
   html = intro('Insights / Platform Engineering', autonomyInsightTitle, autonomyInsightSummary)
     + '<section class="section"><article class="wrap insight-article">' + perspective
-    + a('insights', de ? 'Alle Insights' : 'All Insights') + '</article></section>';
+    + '<a class="text-link" href="' + url('insights') + '"><span aria-hidden="true">←</span> '
+    + (de ? 'Zurück zu Clouds Sky Insights' : 'Back to Clouds Sky Insights') + '</a></article></section>';
 }
 if (page === 'insights') {
   const visual = '<div class="autonomy-visual-track"><span></span><span></span><span></span><span></span></div>';
